@@ -1,0 +1,29 @@
+Project Title: Briefcase - Secure Internal Document Delivery System
+Concept:
+Build a secure internal document delivery tool for employees to share encrypted,
+access-controlled
+documents (like contracts, reports, etc.).
+
+Take-Home Task (<= 2 hours):
+--------------------------
+1. Auth & Identity:
+● JWT or session-based login (email/password)
+● Seed with 2-3 fake users
+2. Secure Document Upload:
+● Upload document (mock as base64/text)
+● Assign to a recipient user
+● Set optional view_limit and expiration (expires_at)
+3. Document Access:
+● Recipients can view/download assigned documents
+● Each view increments access count
+4. Security Rules:
+● Documents encrypted at rest (AES or equivalent)
+● Delete after expiration or max views
+● Only sender and recipient can access
+5. UI (Minimal):
+● Document list (uploaded + received)
+● Download/view button
+
+Deliverables:
+- GitHub repo + README with setup & security notes
+- Local dev setup (Docker optional)
