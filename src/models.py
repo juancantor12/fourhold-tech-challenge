@@ -3,17 +3,21 @@
 from typing import List
 from sqlalchemy import Column, Integer, String, Date, ForeignKey, Table
 from sqlalchemy.orm import relationship
-from db import Base
-
+from src.db import Base
 
 
 user_document = Table(
     "user_document",
     Base.metadata,
     Column("user_idx", ForeignKey("users.idx"), primary_key=True),
-    Column("document_idx", ForeignKey("documents.idx", ondelete="CASCADE"), primary_key=True),
-    Column("role", String, nullable=False)
+    Column(
+        "document_idx",
+        ForeignKey("documents.idx", ondelete="CASCADE"),
+        primary_key=True,
+    ),
+    Column("role", String, nullable=False),
 )
+
 
 class Document(Base):
     """DB Models for the documents."""
@@ -27,20 +31,16 @@ class Document(Base):
     expiration_date = Column(Date)
     view_limit = Column(Integer, nullable=True)
     access_count = Column(Integer)
-    users = relationship(
-        "User",
-        secondary=user_document,
-        back_populates="documents"
-    )
+    users = relationship("User", secondary=user_document, back_populates="documents")
 
-    def __init__( # pylint: disable=R0913,R0917
+    def __init__(  # pylint: disable=R0913,R0917
         self,
         name: str,
         url: str,
         size: int,
         expiration_date: str,
         view_limit: int,
-        access_count: int
+        access_count: int,
     ):
         self.name = name
         self.url = url
@@ -89,7 +89,10 @@ class User(Base):
 
     def get_user_documents(self) -> List[str]:
         """Return all documents related to this user."""
-        return [{d.name, d.url, d.size, d.expiration_date, d.view_limit, d.access_count} for d in self.documents]
+        return [
+            {d.name, d.url, d.size, d.expiration_date, d.view_limit, d.access_count}
+            for d in self.documents
+        ]
 
     def as_dict(self):
         """Convert the model to a dictionary"""

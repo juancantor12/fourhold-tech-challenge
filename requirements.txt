@@ -3,3 +3,12 @@ sqlalchemy
 uvicorn
 pyjwt
 requests
+bandit
+pip-audit
+ruff
+black
+pytest
+python-dotenv
+cryptography
+passlib
+bcrypt==4.3.0
